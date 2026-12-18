@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const withLoadingDelay = (WrappedComponent) => {
-  return (props) => {
+  const WithLoadingDelay = (props) => {
     const [isLoading, setIsLoading] = useState(true);
     useEffect(() => {
       const timer = setTimeout(() => {
@@ -24,5 +24,6 @@ const withLoadingDelay = (WrappedComponent) => {
     }
     return <WrappedComponent {...props} />;
   };
+  return WithLoadingDelay;
 };
 export default withLoadingDelay;

@@ -3,6 +3,7 @@ import { createContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { initialState, reducer } from "./task_reducer";
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const context = createContext();
 
 const TaskProvider = ({ children }) => {
