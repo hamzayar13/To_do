@@ -1,14 +1,15 @@
-import React, { useReducer } from "react";
+import React, { useEffect, useReducer } from "react";
 import { createContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { initialState, reducer } from "./task_reducer";
+import { createInitialState, reducer, saveTasks } from "./task_reducer";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const context = createContext();
 
 const TaskProvider = ({ children }) => {
   const navigate = useNavigate();
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, undefined, createInitialState);
+  useEffect(() => saveTasks(state.list), [state.list]);
   const handleOnDelete = (id) => {
     dispatch({
       type: "DELETE-ITEM",
@@ -36,6 +37,7 @@ const TaskProvider = ({ children }) => {
 
   const handleOnSubmit = (event) => {
     event.preventDefault();
+    if (!state.subject.trim() || !state.description.trim()) return;
     dispatch({
       type: "NEW-ITEM",
       payload: {

@@ -15,7 +15,8 @@ const Add = () => {
             <input
               type="text"
               className="form-control"
-              id="exampleInputEmail1"
+              id="subject"
+              required
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
             />
@@ -26,7 +27,8 @@ const Add = () => {
             </label>
             <textarea
               className="form-control disc"
-              id="exampleFormControlTextarea1"
+              id="description"
+              required
               rows="3"
               value={description}
               onChange={(e) => setDescription(e.target.value)}

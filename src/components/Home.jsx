@@ -27,7 +27,7 @@ const Home = () => {
             </thead>
             <tbody>
               {list.map((item, index) => (
-                <tr key={index}>
+                <tr key={item.id}>
                   <th scope="row">{index + 1}</th>
                   <td>
                     <h5>{item.subject}</h5>
